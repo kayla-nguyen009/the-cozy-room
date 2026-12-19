@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Cozy Room</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js",
+          "three/addons/": "/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <span class="eyebrow">VOICE ROOM / 01</span>
+          <h1>The Cozy Room</h1>
+          <p>A little space to talk, hang out and be yourself.</p>
+        </div>
+        <span id="connection" class="pill">Local preview</span>
+      </header>
+      <div class="layout">
+        <section class="viewer">
+          <div id="stage">
+            <div id="status" role="status">Loading characters…</div>
+            <div class="toolbar">
+              <button id="mic" aria-label="Unmute microphone" title="Unmute microphone" disabled>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <rect x="9" y="2" width="6" height="13" rx="3" />
+                  <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" />
+                  <g class="micSlash">
+                    <path d="M3 3l18 18" stroke="var(--mic-color)" stroke-width="5" />
+                    <path d="M3 3l18 18" />
+                  </g>
+                </svg>
+              </button>
+              <button id="view" aria-label="Switch to character view" title="Switch to character view" disabled>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <g class="characterIcon">
+                    <circle cx="12" cy="7.5" r="4.5" />
+                    <path d="M4 20c0-4 3.5-6 8-6s8 2 8 6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z" />
+                  </g>
+                  <g class="roomIcon">
+                    <path d="m3 6 9-4 9 4v12l-9 4-9-4Z M12 2v12l9 4 M12 14l-9 4" />
+                    <path d="m15 7 3 1.3v4L15 11Z" />
+                  </g>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <section class="emotes" aria-labelledby="emoteTitle">
+            <span class="eyebrow" id="emoteTitle">EMOTES</span>
+            <div class="emoteButtons">
+              <button id="wave" data-mode="Waving" disabled>Wave</button>
+              <button id="surprise" data-mode="Surprised" >Surprise</button>
+              <button id="sad" data-mode="Sad" disabled>Sad</button>
+              <button id="happy" data-mode="Happy" disabled>Happy</button>
+              <button id="hungry" data-mode="Hungry" disabled>Hungry</button>
+              <button id="laugh" data-mode="Laugh" disabled>Laugh</button>
+            </div>
+          </section>
+          <section class="scenePreview" aria-labelledby="sceneTitle">
+            <div class="sceneHeading">
+              <span class="eyebrow" id="sceneTitle">SCENE PREVIEW</span>
+              <small id="sceneStatus" role="status"></small>
+            </div>
+            <div class="sceneButtons">
+              <button data-scene="auto" title="Follow your device clock">Auto</button>
+              <button data-scene="day">Day</button>
+              <button data-scene="sunset">Sunset</button>
+              <button data-scene="night">Night</button>
+            </div>
+          </section>
+        </section>
+        <aside>
+          <section class="panel voiceRoom">
+            <span class="eyebrow">VOICE ROOM</span>
+            <h2>Join your friends</h2>
+            <p id="config">Checking LiveKit setup…</p>
+            <label>Your name<input id="name" maxlength="32" value="Kayla" /></label
+            ><label
+              >Your character<select id="character">
+                <option value="bear">Bread Bear</option>
+                <option value="capybara">Capybara</option>
+              </select></label
+            >
+            <label for="room">Room code</label>
+            <div class="roomCode">
+              <input id="room" maxlength="64" value="cozy-room" />
+              <button id="copyRoom" aria-label="Copy room code" title="Copy room code">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="8" y="8" width="13" height="13" rx="3" />
+                  <path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1" />
+                </svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <small id="copyStatus" role="status"></small>
+            <button id="join" disabled>Join room</button
+            ><button id="audio" hidden>Enable incoming audio</button>
+            <div id="people"></div>
+            <details id="localTest" hidden>
+              <summary>Two-character test</summary>
+              <p id="guestState" role="status"></p>
+              <button id="guestJoin">Add guest</button>
+              <div id="guestControls" hidden>
+                <div class="actions">
+                  <button id="guestTalk">Talk</button>
+                  <button id="guestMute">Mute</button>
+                  <button id="guestWave" data-guest="Waving">Wave</button>
+                  <button id="guestSurprise" data-guest="Surprised">Surprise</button>
+                  <button data-guest="Sad">Sad</button>
+                  <button data-guest="Happy">Happy</button>
+                  <button data-guest="Hungry">Hungry</button>
+                  <button data-guest="Laugh">Laugh</button>
+                </div>
+              </div>
+            </details>
+          </section>
+          <section class="panel micSettings" aria-labelledby="micTitle">
+            <h2 class="eyebrow" id="micTitle">MIC SETTINGS</h2>
+            <div class="meterRow">
+              <span id="levelLabel">Mic level</span>
+              <meter id="level" aria-labelledby="levelLabel" min="0" max="0.15" value="0"></meter>
+              <span id="speaking">Quiet</span>
+            </div>
+            <label
+              >Mic threshold (lower = more sensitive)<input
+                id="threshold"
+                type="range"
+                min="0.001"
+                max="0.025"
+                step="0.001"
+                value="0.004"
+            /></label>
+            <div id="inputPicker">
+              <label>Microphone input
+                <select id="micInput" aria-describedby="micInfo">
+                  <option value="">Browser default</option>
+                </select>
+              </label>
+              <small id="micInfo" role="status">Unmute to see device names.</small>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <footer>
+        Microphone testing works locally without LiveKit. No local microphone audio is played back
+        or recorded.
+      </footer>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "the-cozy-room",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "dotenv": "^16.4.7",
+    "livekit-server-sdk": "^2.15.0",
+    "livekit-client": "^2.15.0",
+    "three": "0.180.0"
+  }
+}
