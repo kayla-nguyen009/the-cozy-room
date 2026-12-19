@@ -1,48 +1,208 @@
 ﻿# The Cozy Room
 
-A computer graphics final project built with Three.js and Blender. Up to six people can share a 3D room, talk over WebRTC and react as Bread Bear or Capybara.
+An interactive 3D multiplayer voice chat application inspired by
+Discord and Animal Crossing, developed as a computer graphics
+final project using Three.js, Blender, and LiveKit.
 
-<!-- Add the verified Render demo URL here after deployment. -->
+## Live Demo
 
-## Explore the scene locally
+[Enter The Cozy Room](https://the-cozy-room.onrender.com/)
 
-With Node.js 20 or newer installed, open the project folder in VS Code and run these commands in PowerShell.
+Choose your character, join a shared virtual room, and communicate
+through real-time voice chat and expressive character animations.
+
+> The website is hosted on Render's free tier and may take
+> up to a minute to load after a period of inactivity.
+
+## Screenshots
+
+### Room View
+![Room View](screenshots/Screenshot%202026-12-18%20235455.png)
+
+### Character View
+![Character View](screenshots/Screenshot%202026-12-18%20235634.png)
+
+### Dynamic Environment Based on Local Time
+![Night Environment](screenshots/Screenshot%202026-12-18%20235006.png)
+
+## Features
+
+- Real-time multiplayer voice chat for up to six participants
+- Two custom 3D characters, Bread Bear and Capybara
+- Microphone-responsive talking animations
+- Six interactive emotes, Wave, Surprise, Sad, Happy, Hungry and Laugh
+- Synchronized character seating based on join order
+- Dynamic day, sunset and night environments
+- Room View and Character View cameras
+- Animated speech bubbles and mute indicators
+- Character entrance and departure effects
+- Individual microphone and participant volume controls
+
+## Computer Graphics Techniques
+
+### 3D Modeling and Animation
+
+Custom characters were modeled, rigged and animated in Blender
+before being exported as GLB files. Skeletal animations and
+facial shape keys bring the characters to life through expressive
+movements and reactions.
+
+### Procedural Geometry and Texture Mapping
+
+The room was initially designed in Blender to establish the
+layout, furniture placement and overall aesthetic. Due to
+challenges encountered when exporting the environment from
+Blender, the room was recreated programmatically using Three.js.
+
+This approach allowed for greater control over individual objects,
+materials, lighting and dynamic environmental changes.
+
+Furniture, decorations and architectural elements were constructed
+using procedural geometry. Custom textures were generated using
+the HTML Canvas API and applied to surfaces through Three.js
+CanvasTexture to create details such as wood grain and
+checkerboard patterns.
+
+### Dynamic Lighting and Environment
+
+The environment automatically adjusts between daytime,
+sunset and nighttime based on the user's local device time.
+Users can also manually select their preferred environment.
+
+### Character Animation
+
+JavaScript controls transitions between idle, talking and
+emote animations. Microphone activity triggers synchronized
+character movement and facial expressions.
+
+### Animation Retargeting
+
+Skeletal animation retargeting allows the Capybara character
+to reuse Bread Bear's animations while maintaining its own
+proportions and rest pose. Quaternion transformations are
+used to adapt bone rotations between the two skeletons
+at runtime.
+
+### Camera Transformations
+
+Two fixed camera perspectives allow users to switch between
+a full-room view and a close-up character view.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Three.js | 3D graphics and WebGL rendering |
+| Blender | Character modeling, rigging, animation and initial room design |
+| JavaScript | Application logic and interactivity |
+| HTML and CSS | Website interface and styling |
+| Node.js | Server-side runtime |
+| Express | Backend server and API endpoints |
+| LiveKit | Real-time multiplayer voice communication |
+| WebRTC | Real-time audio transmission |
+| Web Audio API | Microphone activity detection |
+| Render | Website hosting |
+
+## Local Installation
+
+### Prerequisites
+
+- Node.js 20 or newer
+- npm
+- Git
+
+### Running the Project
+
+1. Clone the repository.
+
+```bash
+git clone https://github.com/kayla-nguyen009/the-cozy-room.git
+```
+
+2. Navigate to the project directory.
+
+```bash
+cd the-cozy-room
+```
+
+3. Install dependencies.
+
+```bash
+npm install
+```
+
+4. Start the server.
+
+```bash
+npm start
+```
+
+For Windows PowerShell users, the following commands can be used
+instead for steps 3 and 4.
 
 ```powershell
-npm.cmd ci
+npm.cmd install
 npm.cmd start
 ```
 
-Open [localhost:3000](http://localhost:3000). Choose a name and character, then select **Join room**. Unmute to allow microphone access. Speak and pause to see the transition between talking and idle. Switch between Room View and Character View to see the facial animation up close.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-With LiveKit credentials unset, expand **Two-character test** and choose **Add guest**. Simulate speech or trigger Wave, Surprise, Sad, Happy, Hungry and Laugh. The guest needs no microphone. Local mode measures audio levels on the device.
+### Local Testing
 
-## Graphics walkthrough
+The application supports local testing without LiveKit credentials.
+Users can explore the 3D environment, select characters, test
+microphone-responsive animations and interact with a simulated
+second character using the Two-character test feature.
 
-| Source | What to look for |
-| --- | --- |
-| [Room](public/room.js) | Furniture, decorations and procedural surface textures built in Three.js |
-| [Environment](public/environment.js) | Day, sunset and night transitions |
-| [Avatars](public/avatars.js) | GLB loading, character placement, speech bubbles and entrance effects |
-| [Animation](public/animations.js) and [emotes](public/emotes.js) | Skeletal clips, facial morph targets and timed reactions |
-| [Main loop](public/main.js) | Camera placement, frame updates, interface events and LiveKit synchronization |
-| [Microphone](public/microphone.js) | Local speech detection using the Web Audio API |
-| [HTML](public/index.html) and [CSS](public/style.css) | Room controls and layout |
+### Multiplayer Configuration (Optional)
 
-Compare the same wave on both characters. The bear supplies the motion clips. JavaScript retargets the motion to the capybara while preserving its rest pose. The capybara uses eye changes and animated symbols to express reactions.
+To enable real-time multiplayer voice communication, create a
+[LiveKit Cloud](https://cloud.livekit.io/) project.
 
-## Multiplayer
+Create a `.env` file in the root directory using `.env.example`
+as a template and configure the following environment variables:
 
-Create a [LiveKit Cloud project](https://cloud.livekit.io/). For local development, copy .env.example to .env only if you do not already have one. Set LIVEKIT_URL to the project WebSocket URL and fill in LIVEKIT_API_KEY and LIVEKIT_API_SECRET. Restart the server.
+```env
+LIVEKIT_URL=your_livekit_url
+LIVEKIT_API_KEY=your_api_key
+LIVEKIT_API_SECRET=your_api_secret
+```
 
-Join the same room code from two clients with different names. Use headphones to prevent feedback. Unmute one participant and check the other client's audio, speaking animation and volume control. Leave and rejoin to check seat reuse.
+Restart the server after adding the credentials.
 
-[Express](server.js) issues room tokens. After connection, [the seating service](seating.js) assigns [six positions](public/seats.js) in join order and saves them as LiveKit participant attributes. Leaving frees a position without moving the remaining participants.
+Private credentials are excluded from the public repository.
 
-## Deploy on Render
+## Project Structure
 
-Connect the GitHub repository to a [Render Web Service](https://render.com/docs/web-services). Choose Node, branch main, build command `npm ci`, start command `npm start` and health check path `/healthz`. Use one instance because the seat assignment queue runs in memory.
+| File | Description |
+|---|---|
+| main.js | Application initialization, rendering loop, camera controls and multiplayer integration |
+| room.js | Procedural room geometry, furniture, decorations and textures |
+| avatars.js | Character loading, positioning and visual effects |
+| animations.js | Skeletal animations, facial expressions and animation retargeting |
+| emotes.js | Character reactions and expressive animations |
+| environment.js | Dynamic lighting and time-based environments |
+| microphone.js | Microphone input and audio activity detection |
+| seats.js | Character seating positions and orientations |
+| seating.js | Multiplayer seat assignment and synchronization |
+| server.js | Express server and LiveKit access token generation |
+| index.html | Website interface and controls |
+| style.css | User interface styling |
 
-Set the three LiveKit variables in Render's environment settings for voice chat. Keep .env out of Git. Render supplies PORT. Open the deployed HTTPS address and verify microphone access and multiplayer with two clients.
+## Future Improvements
 
-**Public demo limitation** — Anyone who can reach the token endpoint can request a token for a valid room code when multiplayer is enabled. Room codes are shared identifiers. Add access controls and request limits before opening voice access to an unrestricted audience. Leaving the LiveKit variables unset enables the local graphics demo instead.
+Future development will focus on expanding the selection of
+playable characters, each with unique designs, animations and
+expressions. Additional characters will provide users with more
+ways to express their personalities and create a more personalized
+and welcoming virtual experience.
+
+## Author
+
+Kayla Nguyen
+
+Computer Graphics Final Project  
+University of Massachusetts Boston  
+Fall 2026
+
+[GitHub Profile](https://github.com/kayla-nguyen009)
