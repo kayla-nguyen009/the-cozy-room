@@ -14,16 +14,19 @@ through real-time voice chat and expressive character animations.
 > The website is hosted on Render's free tier and may take
 > up to a minute to load after a period of inactivity.
 
-## Screenshots
+## How to Use
 
-### Room View
-![Room View](screenshots/Screenshot%202026-12-18%20235455.png)
+1. Enter a username and choose between Bread Bear and Capybara.
+2. Enter a room code or share the existing room code with friends.
+3. Click Join Room to enter the virtual space.
+4. Allow microphone access and unmute to begin communicating.
+5. Speak to activate your character's talking animation.
+6. Use the emote buttons to express different reactions.
+7. Switch between Room View and Character View.
+8. Customize the environment by selecting Auto, Day, Sunset or Night.
 
-### Character View
-![Character View](screenshots/Screenshot%202026-12-18%20235634.png)
-
-### Dynamic Environment Based on Local Time
-![Night Environment](screenshots/Screenshot%202026-12-18%20235006.png)
+Each room supports up to six participants. Users joining with
+the same room code will automatically be seated together.
 
 ## Features
 
@@ -38,70 +41,39 @@ through real-time voice chat and expressive character animations.
 - Character entrance and departure effects
 - Individual microphone and participant volume controls
 
-## Computer Graphics Techniques
+## Visuals
 
-### 3D Modeling and Animation
+### Playable Characters
 
-Custom characters were modeled, rigged and animated in Blender
-before being exported as GLB files. Skeletal animations and
-facial shape keys bring the characters to life through expressive
-movements and reactions.
+#### Bread Bear
 
-### Procedural Geometry and Texture Mapping
+![Bread Bear](screenshots/Screenshot%202026-12-19%20005055.png)
 
-The room was initially designed in Blender to establish the
-layout, furniture placement and overall aesthetic. Due to
-challenges encountered when exporting the environment from
-Blender, the room was recreated programmatically using Three.js.
+#### Capybara
 
-This approach allowed for greater control over individual objects,
-materials, lighting and dynamic environmental changes.
+![Capybara](screenshots/Screenshot%202026-12-19%20005146.png)
 
-Furniture, decorations and architectural elements were constructed
-using procedural geometry. Custom textures were generated using
-the HTML Canvas API and applied to surfaces through Three.js
-CanvasTexture to create details such as wood grain and
-checkerboard patterns.
+### Room View
+![Room View](screenshots/Screenshot%202026-12-18%20235455.png)
 
-### Dynamic Lighting and Environment
+### Character View
+![Character View](screenshots/Screenshot%202026-12-18%20235634.png)
 
-The environment automatically adjusts between daytime,
-sunset and nighttime based on the user's local device time.
-Users can also manually select their preferred environment.
+### Dynamic Environment Based on Local Time
+![Night Environment](screenshots/Screenshot%202026-12-18%20235006.png)
 
-### Character Animation
+## Computer Graphics
 
-JavaScript controls transitions between idle, talking and
-emote animations. Microphone activity triggers synchronized
-character movement and facial expressions.
+The Cozy Room was developed using Three.js and Blender,
+incorporating several computer graphics techniques:
 
-### Animation Retargeting
-
-Skeletal animation retargeting allows the Capybara character
-to reuse Bread Bear's animations while maintaining its own
-proportions and rest pose. Quaternion transformations are
-used to adapt bone rotations between the two skeletons
-at runtime.
-
-### Camera Transformations
-
-Two fixed camera perspectives allow users to switch between
-a full-room view and a close-up character view.
-
-## Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Three.js | 3D graphics and WebGL rendering |
-| Blender | Character modeling, rigging, animation and initial room design |
-| JavaScript | Application logic and interactivity |
-| HTML and CSS | Website interface and styling |
-| Node.js | Server-side runtime |
-| Express | Backend server and API endpoints |
-| LiveKit | Real-time multiplayer voice communication |
-| WebRTC | Real-time audio transmission |
-| Web Audio API | Microphone activity detection |
-| Render | Website hosting |
+- 3D modeling and skeletal animation
+- Facial animation using shape keys
+- Procedural geometry and texture mapping
+- Dynamic lighting based on local time
+- Quaternion-based animation retargeting
+- Camera positioning and transformations
+- Real-time rendering and interactive character animations
 
 ## Local Installation
 
@@ -172,6 +144,20 @@ Restart the server after adding the credentials.
 
 Private credentials are excluded from the public repository.
 
+## Tools and Technologies Used
+
+- Blender – 3D modeling, rigging and animation
+- Three.js – Real-time 3D graphics and rendering
+- JavaScript – Interactivity and application logic
+- HTML and CSS – Website structure and styling
+- Node.js and Express – Backend server
+- LiveKit – Real-time multiplayer voice communication
+- Web Audio API – Microphone activity detection
+- Visual Studio Code – Development environment
+- GitHub – Version control and source code hosting
+- Render – Website deployment and hosting
+- OpenAI Codex – AI-assisted programming and debugging
+
 ## Project Structure
 
 | File | Description |
@@ -191,11 +177,42 @@ Private credentials are excluded from the public repository.
 
 ## Future Improvements
 
-Future development will focus on expanding the selection of
-playable characters, each with unique designs, animations and
-expressions. Additional characters will provide users with more
-ways to express their personalities and create a more personalized
-and welcoming virtual experience.
+Future development will focus on further improving Blender
+modeling, rigging and animation skills to refine the existing
+characters. Planned improvements include cleaner character
+models, smoother animations and more expressive facial reactions.
+
+Additional playable characters will also be introduced, each
+with unique designs, personalities and animations, giving users
+more ways to express themselves and personalize their experience.
+
+## Common Problems and Solutions
+
+### Why is the website taking a while to load?
+
+The website is hosted on Render's free tier. After a period
+of inactivity, the server may take up to a minute to restart.
+
+### Why is my microphone not working?
+
+Ensure that microphone permissions are enabled in your browser
+and that the correct microphone input device is selected.
+
+### Why can't I see my friends?
+
+Ensure that all participants have entered the same room code
+and successfully joined the room.
+
+### Why am I hearing an echo?
+
+Headphones are recommended when multiple participants are
+using voice chat in the same physical location.
+
+### Why is multiplayer unavailable when running locally?
+
+Local testing is available without external credentials.
+Real-time multiplayer requires LiveKit Cloud credentials
+or access through the hosted live demo.
 
 ## Author
 
@@ -206,3 +223,20 @@ University of Massachusetts Boston
 Fall 2026
 
 [GitHub Profile](https://github.com/kayla-nguyen009)
+
+## Acknowledgments
+
+The Cozy Room was inspired by Discord's voice communication
+features and the cozy visual atmosphere of Animal Crossing.
+
+This project was developed as a final project for CS460 –
+Computer Graphics at the University of Massachusetts Boston,
+applying concepts covered throughout the course, including
+scene and camera setup, geometric transformations, quaternions,
+animation, texture mapping, materials, lighting and glTF model
+integration using Three.js.
+
+The project also provided an opportunity to explore additional
+skills beyond the course curriculum, including character modeling
+in Blender, skeletal rigging, facial animation and real-time
+multiplayer voice communication.
